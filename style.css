@@ -1,44 +1,224 @@
+:root {
+    /* Shared colors make it easy to adjust the theme from one place. */
+    --sidebar: #193252;
+    --page: #edf2f8;
+    --text: #1c2c42;
+    --muted: #475569;
+    --accent: #2458a6;
+    --card-edge: #d9e2ef;
+    --project-stripe: #dc9d34;
+}
+
+* {
+    /* Keep padding and borders inside the width assigned by the layout. */
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
-    font-family: system-ui, sans-serif;
+    background: var(--page);
+    color: var(--text);
+    font: 1rem/1.5 system-ui, sans-serif;
 }
 
 .dashboard {
     display: grid;
     min-height: 100vh;
-
-    /* Reserve 14rem for the sidebar. Give the rest to the right column. */
     grid-template-columns: 14rem minmax(0, 1fr);
-
-    /* Let the header fit its content. Let the main area fill the space below. */
     grid-template-rows: auto 1fr;
-
-    /* Each quoted string is one row. Repeating sidebar makes it span both. */
     grid-template-areas:
         "sidebar header"
         "sidebar content";
 }
 
-/* Each grid-area name matches a name in the map above.
-   Temporary colors help you see where the regions meet. */
 .sidebar {
     grid-area: sidebar;
-    background: #193252;
+    background: var(--sidebar);
     color: white;
+
+    /* Keep branding and navigation at the top rather than stretching them
+     vertically to fill the entire sidebar. */
+    display: grid;
+    align-content: start;
+    gap: 2rem;
+    padding: 1.5rem;
+}
+
+.brand {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.sidebar a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.sidebar a:hover {
+    text-decoration: underline;
+}
+
+.navigation {
+    display: grid;
+    gap: 0.85rem;
 }
 
 .dashboard-header {
     grid-area: header;
-    background: #dbeafe;
+    display: grid;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    background: white;
+    border-bottom: 1px solid var(--card-edge);
+}
+
+.header-row {
+    display: grid;
+
+    /* The first track grows. The second fits the profile or buttons. */
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1rem;
+    align-items: center;
+}
+
+.search,
+.profile {
+    display: grid;
+    grid-auto-flow: column;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.search {
+    grid-template-columns: auto minmax(0, 1fr);
+}
+
+.search input {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--card-edge);
+    border-radius: 0.5rem;
+    background: var(--page);
+    font: inherit;
+}
+
+.avatar {
+    /* Place the initials in the middle of a circular avatar. */
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: #dbe8fb;
+    color: var(--sidebar);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.eyebrow,
+.card p {
+    color: var(--muted);
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+
+h1 {
+    font-size: 1.55rem;
+}
+
+h2 {
+    margin-bottom: 0.75rem;
+    font-size: 1.15rem;
+}
+
+h3 {
+    margin-bottom: 0.35rem;
+    font-size: 1rem;
+}
+
+.actions {
+    /* The buttons only need a row. Flexbox handles that part. */
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+button {
+    padding: 0.5rem 0.9rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: var(--accent);
+    color: white;
+    font: inherit;
+    cursor: pointer;
 }
 
 .content {
     grid-area: content;
-    background: #f1f5f9;
+    display: grid;
+
+    /* The projects take the wider column. Updates get their own track. */
+    grid-template-columns: minmax(0, 2fr) minmax(13rem, 1fr);
+    align-items: start;
+    gap: 1.25rem;
+    padding: 1.5rem;
 }
 
-.sidebar,
-.dashboard-header,
-.content {
-    padding: 1.5rem;
+.project-grid {
+    display: grid;
+
+    /* Make two equal tracks. Grid starts a new row after every two cards. */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.updates {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.card {
+    padding: 1rem;
+    border: 1px solid var(--card-edge);
+    border-radius: 0.75rem;
+    background: white;
+}
+
+.project-card {
+    border-inline-start: 4px solid var(--project-stripe);
+    min-height: 8rem;
+}
+
+.trending-list {
+    margin: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.75rem;
+}
+
+.trending-list li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+/* Give the search field an accessible text label without displaying
+   that label beside the icon on the page. */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }

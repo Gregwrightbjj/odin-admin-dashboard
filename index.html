@@ -5,16 +5,110 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Admin Dashboard</title>
-
-    <!-- Load the stylesheet from this project folder. -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body class="dashboard">
-    <!-- These three direct children are the items in the outer grid. -->
-    <aside class="sidebar">Sidebar</aside>
-    <header class="dashboard-header">Header</header>
-    <main class="content">Main content</main>
+    <aside class="sidebar">
+        <!-- The sidebar grid stacks the brand and navigation. The icons get
+         their drawings from CSS after we add the SVG files. -->
+        <a class="brand" href="#overview">
+            <span class="icon icon-dashboard" aria-hidden="true"></span>
+            <span>Dashboard</span>
+        </a>
+
+        <nav class="navigation" aria-label="Dashboard navigation">
+            <a href="#overview">Overview</a>
+            <a href="#projects">Projects</a>
+            <a href="#announcements">Announcements</a>
+            <a href="#trending">Trending</a>
+        </nav>
+    </aside>
+
+    <header class="dashboard-header" id="overview">
+        <!-- Each header row is its own grid. This row gives the search input
+         flexible space and keeps the profile together on the right. -->
+        <div class="header-row">
+            <label class="search" for="search">
+                <span class="icon icon-search" aria-hidden="true"></span>
+                <span class="visually-hidden">Search dashboard</span>
+                <input id="search" type="search" placeholder="Search dashboard">
+            </label>
+
+            <div class="profile">
+                <!-- Initials stand in for an avatar while you work on the layout. -->
+                <span class="avatar" aria-hidden="true">GW</span>
+                <span>Greg Wright</span>
+            </div>
+        </div>
+
+        <div class="header-row">
+            <div>
+                <p class="eyebrow">Project workspace</p>
+                <h1>Good to see you, Greg</h1>
+            </div>
+
+            <!-- These are visual controls for the layout exercise. -->
+            <div class="actions">
+                <button type="button">New</button>
+                <button type="button">Upload</button>
+                <button type="button">Share</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <!-- The content grid places projects on the left and updates on
+         the right. Inside the projects section, cards form another grid. -->
+        <section id="projects" aria-labelledby="projects-heading">
+            <h2 id="projects-heading">Your projects</h2>
+
+            <div class="project-grid">
+                <article class="card project-card">
+                    <h3>Calculator</h3>
+                    <p>A browser calculator with keyboard input and decimal operations.</p>
+                </article>
+
+                <article class="card project-card">
+                    <h3>Sign-up Form</h3>
+                    <p>A desktop form that practices input styling and browser validation.</p>
+                </article>
+
+                <article class="card project-card">
+                    <h3>Planet Data Table</h3>
+                    <p>An accessible data table with grouped headings and merged cells.</p>
+                </article>
+
+                <article class="card project-card">
+                    <h3>Etch-a-Sketch</h3>
+                    <p>A drawing board built by creating a grid of cells in JavaScript.</p>
+                </article>
+            </div>
+        </section>
+
+        <aside class="updates" aria-label="Dashboard updates">
+            <!-- This nested grid stacks announcements and trending vertically. -->
+            <section id="announcements">
+                <h2>Announcements</h2>
+                <div class="card">
+                    <h3>Portfolio review</h3>
+                    <p>Check the live links and READMEs for your latest projects.</p>
+                    <hr>
+                    <h3>Grid practice</h3>
+                    <p>Try the DevTools overlay on the dashboard and the project cards.</p>
+                </div>
+            </section>
+
+            <section id="trending">
+                <h2>Trending</h2>
+                <ul class="card trending-list">
+                    <li><span class="avatar" aria-hidden="true">CL</span> Calculator</li>
+                    <li><span class="avatar" aria-hidden="true">SF</span> Sign-up Form</li>
+                    <li><span class="avatar" aria-hidden="true">ES</span> Etch-a-Sketch</li>
+                </ul>
+            </section>
+        </aside>
+    </main>
 </body>
 
 </html>
