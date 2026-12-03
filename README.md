@@ -6,6 +6,17 @@ A desktop dashboard built for The Odin Project’s Intermediate HTML and CSS cou
 
 ## How the layout works
 
+Follow the search box to see which layout controls it. The outer grid places the header in the upper right. The grid inside the header lines up the search field with the account area. If the search box is too narrow, inspect the header’s columns first. If the whole header is in the wrong part of the page, inspect the outer grid.
+
+```text
+┌──────────┬─────────────────────────────┐
+│ Sidebar  │ Header → Search and account │
+│          ├─────────────────────────────┤
+│          │ Main → Projects and updates│
+└──────────┴─────────────────────────────┘
+```
+
+
 | Area | Layout choice |
 | --- | --- |
 | **Whole page** | Named CSS Grid areas place the sidebar in the left column and span both rows. The header and main content share the right column. |
