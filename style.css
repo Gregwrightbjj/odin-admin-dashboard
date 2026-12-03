@@ -18,7 +18,8 @@ body {
     margin: 0;
     background: var(--page);
     color: var(--text);
-    font: 1rem/1.5 system-ui, sans-serif;
+    /* Keep the size and line spacing, and try Roboto before the fallback. */
+    font: 1rem/1.5 "Roboto", system-ui, sans-serif;
 }
 
 .dashboard {
@@ -221,4 +222,15 @@ button {
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+}
+
+.icon {
+    /* Give both SVG images the same size so they align with nearby text. */
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.icon-dashboard {
+    /* Turn the black source icon white against the dark sidebar. */
+    filter: invert(1);
 }

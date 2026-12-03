@@ -6,14 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Admin Dashboard</title>
     <link rel="stylesheet" href="style.css">
+    <!-- Load Roboto. If the download is unavailable, CSS falls back to system-ui. -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
 </head>
 
 <body class="dashboard">
     <aside class="sidebar">
-        <!-- The sidebar grid stacks the brand and navigation. The icons get
-         their drawings from CSS after we add the SVG files. -->
+        <!-- Load the SVG directly so the icon also works when opening index.html as a file.
+         The adjacent Dashboard text labels this link, so the icon uses empty alt text. -->
         <a class="brand" href="#overview">
-            <span class="icon icon-dashboard" aria-hidden="true"></span>
+            <img class="icon icon-dashboard" src="assets/dashboard.svg" alt="">
             <span>Dashboard</span>
         </a>
 
@@ -30,7 +32,7 @@
          flexible space and keeps the profile together on the right. -->
         <div class="header-row">
             <label class="search" for="search">
-                <span class="icon icon-search" aria-hidden="true"></span>
+                <img class="icon" src="assets/search.svg" alt="">
                 <span class="visually-hidden">Search dashboard</span>
                 <input id="search" type="search" placeholder="Search dashboard">
             </label>
