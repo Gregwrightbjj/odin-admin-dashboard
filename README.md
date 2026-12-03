@@ -1,1 +1,47 @@
-# odin-admin-dashboard
+# Odin Admin Dashboard
+
+A desktop dashboard built for The Odin Project’s Intermediate HTML and CSS course. It brings my practice projects into one dashboard layout with a navigation sidebar, a header with search and account actions, and a main area for project cards, announcements, and trending items. [Odin project assignment](https://www.theodinproject.com/lessons/intermediate-html-and-css-admin-dashboard)
+
+**Live demo** [Open the dashboard on GitHub Pages](https://gregwrightbjj.github.io/odin-admin-dashboard/)
+
+## How the layout works
+
+| Area | Layout choice |
+| --- | --- |
+| **Whole page** | Named CSS Grid areas place the sidebar in the left column and span both rows. The header and main content share the right column. |
+| **Sidebar and header** | Smaller grids align the brand, navigation, search field, and profile. Flexbox lets the action buttons sit in a row and wrap when needed. |
+| **Main content** | A two-column grid puts projects beside updates. A nested grid keeps the project cards aligned, while announcements and trending stack on the right. |
+| **Icons and typography** | Local SVG files supply the dashboard and search icons. The site uses Roboto with a system-font fallback. |
+
+The sidebar links jump to sections of the page. The search field and action buttons are layout practice and don’t connect to an account service.
+
+## Run it locally
+
+Open `index.html` in a browser. From the project folder in WSL, run:
+
+```bash
+# Convert the page's WSL path to a Windows path and open it.
+explorer.exe "$(wslpath -w "$PWD/index.html")"
+```
+
+## Check the layout
+
+1. Confirm the sidebar runs down the left and the header sits above the main content on the right.
+2. Click **Projects**, **Announcements**, or **Trending** in the sidebar and check that the browser jumps to the corresponding section.
+3. Check for a white dashboard icon beside the site name and a dark magnifying glass beside the search field.
+4. In Chrome DevTools, click the **grid** badges beside `.dashboard` and `.project-grid` to see the outer and nested grids.
+
+## Project files
+
+| File | Purpose |
+| --- | --- |
+| `index.html` | Dashboard structure, section links, and content. |
+| `style.css` | Grid and Flexbox layouts, colors, typography, and icon sizing. |
+| `assets/dashboard.svg` | Dashboard outline icon used in the sidebar. |
+| `assets/search.svg` | Magnifying glass icon used beside the search field. |
+
+## Credits
+
+- Assignment and design reference from [The Odin Project](https://www.theodinproject.com/lessons/intermediate-html-and-css-admin-dashboard).
+- Dashboard and search icons from [Pictogrammers’ Material Design Icons](https://pictogrammers.com/library/mdi/).
+- [Roboto](https://fonts.google.com/specimen/Roboto) from Google Fonts.
