@@ -1,0 +1,44 @@
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+}
+
+.dashboard {
+    display: grid;
+    min-height: 100vh;
+
+    /* Reserve 14rem for the sidebar. Give the rest to the right column. */
+    grid-template-columns: 14rem minmax(0, 1fr);
+
+    /* Let the header fit its content. Let the main area fill the space below. */
+    grid-template-rows: auto 1fr;
+
+    /* Each quoted string is one row. Repeating sidebar makes it span both. */
+    grid-template-areas:
+        "sidebar header"
+        "sidebar content";
+}
+
+/* Each grid-area name matches a name in the map above.
+   Temporary colors help you see where the regions meet. */
+.sidebar {
+    grid-area: sidebar;
+    background: #193252;
+    color: white;
+}
+
+.dashboard-header {
+    grid-area: header;
+    background: #dbeafe;
+}
+
+.content {
+    grid-area: content;
+    background: #f1f5f9;
+}
+
+.sidebar,
+.dashboard-header,
+.content {
+    padding: 1.5rem;
+}
