@@ -31,7 +31,8 @@ The sidebar links jump to sections of the page. The search field and action butt
 Open `index.html` in a browser. From the project folder in WSL, run:
 
 ```bash
-# Convert the page's WSL path to a Windows path and open it.
+# Open index.html in Windows. Expect the sidebar on the left and the search
+# field above the project cards. wslpath converts the Ubuntu path for Explorer.
 explorer.exe "$(wslpath -w "$PWD/index.html")"
 ```
 
@@ -41,6 +42,8 @@ explorer.exe "$(wslpath -w "$PWD/index.html")"
 2. Click **Projects**, **Announcements**, or **Trending** in the sidebar and check that the browser jumps to the corresponding section.
 3. Check for a white dashboard icon beside the site name and a dark magnifying glass beside the search field.
 4. In Chrome DevTools, click the **grid** badges beside `.dashboard` and `.project-grid` to see the outer and nested grids.
+
+To find those badges, press **F12 → Elements**. The browser shows the HTML it loaded. Click the **grid** badge beside `.dashboard` to see the lines that place the sidebar and header. Then click the badge beside `.project-grid` to see the separate grid that places the cards.
 
 ## Project files
 
