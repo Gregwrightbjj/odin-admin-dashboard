@@ -4,6 +4,10 @@ A desktop dashboard built for The Odin Project’s Intermediate HTML and CSS cou
 
 **Live demo** [Open the dashboard on GitHub Pages](https://gregwrightbjj.github.io/odin-admin-dashboard/)
 
+## Visual walkthrough
+
+The sidebar sits beside the header and main content on a wide screen. [Open the project walkthrough](https://github.com/Gregwrightbjj/Full_Stack/blob/main/PROJECT_CHEAT_SHEETS/odin-admin-dashboard.md)
+
 ## How the layout works
 
 Follow the search box to see which layout controls it. The outer grid places the header in the upper right. The grid inside the header lines up the search field with the account area. If the search box is too narrow, inspect the header’s columns first. If the whole header is in the wrong part of the page, inspect the outer grid.
