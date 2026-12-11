@@ -6,6 +6,12 @@ A desktop dashboard built for The Odin Project’s Intermediate HTML and CSS cou
 
 ## Visual walkthrough
 
+| Outer grid off | Outer grid on |
+| --- | --- |
+| ![Dashboard regions stack when the outer grid is off](docs/screenshots/admin-dashboard-stacked-browser.png) | ![Desktop dashboard with the sidebar on the left and projects beside announcements](docs/screenshots/admin-dashboard-grid-browser.png) |
+
+**How to read it.** Start with the dark sidebar. Then look across the header and below it at the project cards and updates.
+
 The sidebar sits beside the header and main content on a wide screen. [Open the project walkthrough](https://github.com/Gregwrightbjj/Full_Stack/blob/main/PROJECT_CHEAT_SHEETS/odin-admin-dashboard.md)
 
 ## How the layout works
