@@ -1,4 +1,4 @@
-# Odin Admin Dashboard
+# Project 07 · Odin Admin Dashboard
 
 A desktop dashboard built for The Odin Project’s Intermediate HTML and CSS course. It brings my practice projects into one dashboard layout with a navigation sidebar, a header with search and account actions, and a main area for project cards, announcements, and trending items. [Odin project assignment](https://www.theodinproject.com/lessons/intermediate-html-and-css-admin-dashboard)
 
