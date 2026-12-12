@@ -55,6 +55,17 @@ explorer.exe "$(wslpath -w "$PWD/index.html")"
 
 To find those badges, press **F12 → Elements**. The browser shows the HTML it loaded. Click the **grid** badge beside `.dashboard` to see the lines that place the sidebar and header. Then click the badge beside `.project-grid` to see the separate grid that places the cards.
 
+**What you just did.** You checked the dashboard in two layers. The outer grid holds the sidebar, header and main area in place. The smaller grid arranges the cards inside the space it was given, so you can change the cards without reshaping the entire page.
+
+## If you get stuck
+
+| What you see | What it means | What to check first |
+| --- | --- | --- |
+| The sidebar stacks above the header at desktop width. | The browser may be showing the narrow layout or missing the outer grid. | Widen the window. In **Elements → Styles**, select `.dashboard` and look for the active grid rule. |
+| The sidebar is right, but all the cards fall into one long column. | The outer grid is working. The card grid needs more space or a different column rule. | Select `.project-grid` and turn on its **grid** badge. Look for separate columns inside the Projects area. |
+
+**How to read it.** Start with the grid badge beside the area that looks wrong. The outer grid places the big regions. The grid inside Projects places the cards.
+
 ## Project files
 
 | File | Purpose |
